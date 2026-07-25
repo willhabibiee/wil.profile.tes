@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Pribadi</title>
+    <!-- Font Awesome untuk ikon sosial media dan hobi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* Reset & gaya dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Kartu profil utama */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px 35px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Bagian foto profil */
+        .photo-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            padding: 4px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            display: block;
+        }
+
+        /* Nama dan jabatan */
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .title {
+            font-size: 16px;
+            color: #636e72;
+            font-weight: 500;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 14px;
+        }
+
+        /* Bio / deskripsi singkat */
+        .bio {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 22px;
+            padding: 0 6px;
+        }
+
+        /* === BAGIAN HOBI === */
+        .hobbies-section {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .hobbies-section h3 {
+            font-size: 18px;
+            color: #2d3436;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .hobbies-section h3 i {
+            color: #6c5ce7;
+        }
+
+        .hobby-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hobby-tag {
+            background: linear-gradient(135deg, #f093fb20, #f5576c20);
+            border: 1.5px solid #6c5ce7;
+            color: #2d3436;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .hobby-tag i {
+            color: #6c5ce7;
+            font-size: 14px;
+        }
+
+        .hobby-tag:hover {
+            background: #6c5ce7;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .hobby-tag:hover i {
+            color: white;
+        }
+
+        /* === BAGIAN VISI & MISI === */
+        .vision-mission {
+            background: #f8f9ff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-bottom: 24px;
+            text-align: left;
+            border-left: 4px solid #6c5ce7;
+        }
+
+        .vision-mission h3 {
+            font-size: 18px;
+            color: #2d3436;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .vision-mission h3 i {
+            color: #6c5ce7;
+        }
+
+        .vision-item, .mission-item {
+            margin-bottom: 10px;
+        }
+
+        .vision-item:last-child, .mission-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .vision-item strong, .mission-item strong {
+            color: #6c5ce7;
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .vision-item p, .mission-item p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+            padding-left: 4px;
+        }
+
+        .mission-list {
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 0 0;
+        }
+
+        .mission-list li {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            padding: 2px 0 2px 24px;
+            position: relative;
+        }
+
+        .mission-list li::before {
+            content: "▸";
+            color: #6c5ce7;
+            font-weight: bold;
+            position: absolute;
+            left: 4px;
+        }
+
+        /* Tombol aksi */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #6c5ce7;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #6c5ce7;
+            box-shadow: inset 0 0 0 2px #6c5ce7;
+        }
+
+        .btn:hover {
+            transform: scale(1.04);
+            background: #5a4bd1;
+            box-shadow: 0 8px 18px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-outline:hover {
+            background: #6c5ce7;
+            color: white;
+        }
+
+        /* Ikon sosial media */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            font-size: 24px;
+            border-top: 2px solid #f0f0f0;
+            padding-top: 22px;
+        }
+
+        .social-icons a {
+            color: #2d3436;
+            transition: all 0.2s ease;
+            opacity: 0.7;
+        }
+
+        .social-icons a:hover {
+            color: #6c5ce7;
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        /* Pemisah antar bagian */
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+            margin: 18px auto;
+            border-radius: 4px;
+        }
+
+        /* Responsif untuk layar kecil */
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 30px 20px;
+            }
+            .photo-wrapper {
+                width: 120px;
+                height: 120px;
+            }
+            .name {
+                font-size: 24px;
+            }
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 80%;
+            }
+            .vision-mission {
+                padding: 16px;
+            }
+            .hobby-tags {
+                gap: 8px;
+            }
+            .hobby-tag {
+                font-size: 13px;
+                padding: 5px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+
+        <!-- FOTO PROFIL -->
+        <div class="photo-wrapper">
+            <!-- Ganti src dengan foto pribadi Anda -->
+           <img src="foto-profil.jpeg.jpeg" alt="foto-profil">
+        </div>
+
+        <!-- NAMA & GELAR -->
+        <h1 class="name">Wildan Habibie</h1>
+        <div class="title"> SHS Student | Software Engineer </div>
+
+        <!-- BIO SINGKAT -->
+        <p class="bio">
+            Halo! Saya Wildan, seorang Murid SMA di SMK Telkom Malang yang antusias dan pecinta desain.
+            Saat ini saya fokus membangun pengalaman digital yang bermakna.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- === HOBI === -->
+        <div class="hobbies-section">
+            <h3><i class="fas fa-heart"></i> Hobi Saya</h3>
+            <div class="hobby-tags">
+                <span class="hobby-tag"><i class="fas fa-code"></i> Coding</span>
+                <span class="hobby-tag"><i class="fas fa-camera"></i> Fotografi</span>
+                <span class="hobby-tag"><i class="fas fa-book"></i> Membaca</span>
+                <span class="hobby-tag"><i class="fas fa-music"></i> Musik</span>
+                <span class="hobby-tag"><i class="fas fa-gamepad"></i> Gaming</span>
+                <span class="hobby-tag"><i class="fas fa-plane"></i> Travelling</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- === VISI & MISI === -->
+        <div class="vision-mission">
+            <h3><i class="fas fa-bullseye"></i> Visi & Misi</h3>
+            
+            <div class="vision-item">
+                <strong>🎯 Visi</strong>
+                <p>Menjadi pengembang teknologi yang memberikan dampak positif melalui inovasi digital yang inklusif dan berkelanjutan.</p>
+            </div>
+
+            <div style="margin: 12px 0; border-top: 1px dashed #ddd;"></div>
+
+            <div class="mission-item">
+                <strong>📌 Misi</strong>
+                <ul class="mission-list">
+                    <li>Membangun produk digital yang mudah diakses oleh semua kalangan.</li>
+                    <li>Terus belajar dan mengikuti perkembangan teknologi terkini.</li>
+                    <li>Berkontribusi pada komunitas open source dan berbagi pengetahuan.</li>
+                    <li>Menciptakan solusi kreatif untuk masalah sehari-hari.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="action-buttons">
+            <a href="#" class="btn"><i class="fas fa-envelope" style="margin-right: 8px;"></i>Hubungi</a>
+            <a href="#" class="btn btn-outline"><i class="fas fa-portrait" style="margin-right: 8px;"></i>Portofolio</a>
+        </div>
+
+        <!-- IKON SOSIAL MEDIA -->
+        <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+
+    </div>
+</body>
+</html>
